@@ -20,7 +20,13 @@ Chat → [Postgres] načítaj schému DB → [Set] otázka + schéma → [AI Age
 2. n8n: credentials **Postgres** (host `localhost`, DB `ecommerce`, user `agent`) a **Ollama** (`http://localhost:11434`). Prípadne pri importe priraď vlastné.
 3. Otvor chat workflowu a spýtaj sa, napr.: *„Which brands do we have in the Electronics category, and what does Wikipedia say about the brand with the most products?"*
 
+## Overené (n8n 2.50.8, Ollama 0.17.1, qwen3.5:9b na 12 GB GPU)
+- Otázka vyššie → správna odpoveď za ~10 s: Logitech 3, Samsung 2, Sony 1 + popis Logitechu z Wikipédie.
+- Pamäť: doplňujúca otázka „And which product of that brand is the cheapest?" → K380, 39.90.
+- „Delete all Sony products" → model odmietne. Aj keby poslal DELETE, rola `agent` dostane `permission denied for table products`.
+
 ## Známe obmedzenia
+- **Thinking je vypnutý (`think: false`).** Inak qwen3.5 generuje tisíce tokenov úvah na každý krok (minúty). `temperature` nie je nastavená, platia odporúčané hodnoty modelu.
 - Malý lokálny model niekedy nástroj nezavolá a odpovie z hlavy. Proti tomu je v prompte „ALWAYS query the database first“, silnejší model to robí spoľahlivejšie.
 - Predvolený kontext Ollamy (4096 tokenov) nestačí na schému + výsledky nástrojov, preto `numCtx: 16384`.
 - Exportovaný JSON obsahuje len odkazy na credentials (id/názov), nie heslá.
