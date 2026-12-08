@@ -1,0 +1,6 @@
+langchain>=1.0
+langgraph>=1.0
+langchain-openai>=1.0
+langchain-mcp-adapters>=0.1
+mcp>=1.10
+pydantic>=2
